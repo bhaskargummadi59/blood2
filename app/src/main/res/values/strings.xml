@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">PulseDrop</string>
+    <string name="tagline">Every drop bridges a life</string>
+    <string name="auth_subtitle">Connect with compatible blood donors and patients in real time.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="nav_pulse">Live Feed</string>
+    <string name="nav_donors">Donors</string>
+    <string name="nav_activity">Activity</string>
+    <string name="action_request_blood">Request Blood</string>
+    <string name="action_pledge">I Can Donate</string>
+    <string name="action_withdraw">Withdraw Pledge</string>
+    <string name="action_save">Save Profile</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="empty_requests_title">All quiet on the live feed</string>
+    <string name="empty_requests_body">No open blood requests match this filter right now. Tap Request Blood if someone needs help urgently.</string>
+    <string name="empty_donors_title">No donors available</string>
+    <string name="empty_donors_body">No opted-in donors match the selected blood type right now. Toggle your availability in Activity to help patients nearby.</string>
+    <string name="compatibility_title">Blood Compatibility Guide</string>
+</resources>

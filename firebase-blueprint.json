@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account and donor preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User full or display name." },
+        "bloodType": {
+          "type": "string",
+          "enum": ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
+          "description": "User ABO/Rh blood group."
+        },
+        "city": { "type": "string", "description": "City or neighborhood area." },
+        "phone": { "type": "string", "description": "Optional private contact number." },
+        "available": { "type": "boolean", "description": "Whether user is currently available to donate." },
+        "donationCount": { "type": "integer", "description": "Total completed donations." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "bloodType", "city", "available", "donationCount", "createdAt", "updatedAt"]
+    },
+    "DonorPublic": {
+      "title": "DonorPublic",
+      "description": "Public non-PII donor availability card for real-time matching.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Donor Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "bloodType": {
+          "type": "string",
+          "enum": ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"]
+        },
+        "city": { "type": "string", "description": "General city or district." },
+        "available": { "type": "boolean", "description": "Opted-in availability status." },
+        "donationCount": { "type": "integer", "description": "Completed donations badge count." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "bloodType", "city", "available", "donationCount", "updatedAt"]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Real-time blood request posted by a patient, family member, or hospital coordinator.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "description": "UID of the requester." },
+        "requesterName": { "type": "string", "description": "Display name of the requester." },
+        "caseLabel": { "type": "string", "description": "Short non-PII case summary." },
+        "bloodType": {
+          "type": "string",
+          "enum": ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"]
+        },
+        "component": {
+          "type": "string",
+          "enum": ["WHOLE_BLOOD", "PLATELETS", "PLASMA", "RED_CELLS"]
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["CRITICAL", "URGENT", "STANDARD"]
+        },
+        "hospital": { "type": "string", "description": "Hospital or blood bank name." },
+        "city": { "type": "string", "description": "City or district." },
+        "instructions": { "type": "string", "description": "Optional ward or blood bank desk note." },
+        "unitsNeeded": { "type": "integer", "description": "Units requested (1-10)." },
+        "unitsPledged": { "type": "integer", "description": "Units currently pledged by donors." },
+        "unitsFulfilled": { "type": "integer", "description": "Units confirmed donated." },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "MATCHED", "FULFILLED", "CANCELLED"]
+        },
+        "pledgedDonorIds": { "type": "array", "description": "Bounded list (max 20) of pledged donor UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "requesterId", "requesterName", "caseLabel", "bloodType", "component",
+        "urgency", "hospital", "city", "unitsNeeded", "unitsPledged",
+        "unitsFulfilled", "status", "pledgedDonorIds", "createdAt", "updatedAt"
+      ]
+    },
+    "DonorPledge": {
+      "title": "DonorPledge",
+      "description": "Donor commitment to fulfill one unit for a blood request.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "donorId": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "donorName": { "type": "string" },
+        "donorBloodType": {
+          "type": "string",
+          "enum": ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"]
+        },
+        "etaLabel": { "type": "string" },
+        "note": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["PLEDGED", "ON_THE_WAY", "ARRIVED", "DONATED"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requestId", "donorId", "requesterId", "donorName", "donorBloodType",
+        "etaLabel", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "CoordinationMessage": {
+      "title": "CoordinationMessage",
+      "description": "Private 1-to-1 real-time coordination message between requester and pledged donor.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "donorId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "memberUids": { "type": "array", "description": "Exactly [requesterId, donorId]." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "donorId", "senderId", "senderName", "text", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account and contact preferences isolated to the owner."
+    },
+    "/donors/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPublic" },
+      "description": "Opt-in public donor availability cards without PII."
+    },
+    "/blood_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Active and user-owned real-time blood donation requests."
+    },
+    "/blood_requests/{requestId}/pledges/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPledge" },
+      "description": "Donor pledges linked to a specific blood request."
+    },
+    "/blood_requests/{requestId}/pledges/{donorId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoordinationMessage" },
+      "description": "Private real-time coordination messages between requester and pledged donor."
+    }
+  }
+}
